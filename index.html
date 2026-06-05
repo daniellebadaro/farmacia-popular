@@ -1,0 +1,495 @@
+<!doctype html>
+<html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Guia Farmácia Popular - Prescritor</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Source+Serif+Pro:wght@600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <style>
+        body { font-family: 'DM Sans', sans-serif; }
+        .heading-font { font-family: 'Source Serif Pro', serif; }
+        .tab-active { border-bottom: 3px solid #0e7490; color: #0e7490; font-weight: 600; }
+        .cat-active { background: #0e7490 !important; color: #fff !important; }
+        table { border-collapse: collapse; width: 100%; }
+        th, td { border: 1px solid #e5e7eb; padding: 8px 10px; text-align: left; font-size: 14px; }
+        th { background: #f0fdfa; font-weight: 600; position: sticky; top: 0; }
+        tr:nth-child(even) { background: #f9fafb; }
+        @media print {
+            .no-print { display: none !important; }
+            .print-only { display: block !important; }
+            body { font-size: 11px; }
+            th, td { padding: 4px 6px; font-size: 10px; }
+        }
+        .print-only { display: none; }
+    </style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  <script src="/_sdk/resizing_sdk.js" type="text/javascript"></script>
+ <script src="/_sdk/telemetry_sdk.js"></script></head>
+ <body data-template-id="__page-root" class="min-h-screen w-full" style="background: rgb(240, 253, 250);">
+  <header class="no-print relative overflow-hidden">
+   <div class="absolute inset-0 z-0"><img data-template-id="hero-image" class="canva-image w-full h-full object-cover opacity-20" loading="lazy" src="https://images.pexels.com/photos/3873165/pexels-photo-3873165.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1920" alt="Various pills and capsules organized in blister packs and a weekly organizer on a white background.">
+   </div>
+   <div data-template-id="hero-overlay" class="canva-section relative z-10 py-12 px-6 text-center" style="background: linear-gradient(135deg, rgb(14, 116, 144), rgb(6, 95, 70));">
+    <h1 data-template-id="main-title" class="canva-text heading-font text-3xl md:text-4xl font-bold mb-2" style="color: rgb(255, 255, 255); font-weight: 700; font-style: normal; font-size: 30px;">Guia Farmácia Popular do Brasil</h1>
+    <p data-template-id="subtitle" class="canva-text text-lg opacity-90" style="color: rgb(255, 255, 255); font-weight: 400; font-style: normal; font-size: 15px;">Elenco oficial para consulta rápida na prescrição</p>
+    <p data-template-id="update-info" class="canva-text text-sm mt-3 opacity-70" style="color: rgb(204, 251, 241); font-weight: 400; font-style: normal; font-size: 15px;">Atualizado em 04/06/2026 – Ministério da Saúde</p>
+   </div>
+  </header>
+  <nav class="no-print sticky top-0 z-20 bg-white border-b shadow-sm">
+   <div class="max-w-7xl mx-auto flex overflow-x-auto"><button class="tab-btn tab-active px-5 py-3 whitespace-nowrap text-sm" data-tab="elenco">Elenco Completo</button> <button class="tab-btn px-5 py-3 whitespace-nowrap text-sm" data-tab="consulta">Consulta Rápida</button> <button class="tab-btn px-5 py-3 whitespace-nowrap text-sm" data-tab="combinacoes">Combinações Restritivas</button> <button class="tab-btn px-5 py-3 whitespace-nowrap text-sm" data-tab="intercambialidade">Intercambialidade</button> <button class="tab-btn px-5 py-3 whitespace-nowrap text-sm" data-tab="recusa">Motivos de Recusa</button> <button class="tab-btn px-5 py-3 whitespace-nowrap text-sm" data-tab="referencias">Referências</button>
+   </div>
+  </nav>
+  <main class="max-w-7xl mx-auto px-4 py-6"><!-- ELENCO TAB -->
+   <section id="tab-elenco">
+    <h2 data-template-id="elenco-title" class="canva-text heading-font text-2xl font-bold mb-4" style="color: rgb(6, 78, 59); font-weight: 700; font-style: normal; font-size: 23px;">Elenco Completo – Medicamentos e Insumos</h2>
+    <div class="flex flex-wrap gap-2 mb-4 no-print"><button class="cat-btn cat-active px-3 py-1 rounded-full text-xs border" data-cat="all">Todos</button> <button class="cat-btn px-3 py-1 rounded-full text-xs border" data-cat="asma">Asma</button> <button class="cat-btn px-3 py-1 rounded-full text-xs border" data-cat="diabetes">Diabetes</button> <button class="cat-btn px-3 py-1 rounded-full text-xs border" data-cat="hipertensao">Hipertensão</button> <button class="cat-btn px-3 py-1 rounded-full text-xs border" data-cat="anticoncepcao">Anticoncepção</button> <button class="cat-btn px-3 py-1 rounded-full text-xs border" data-cat="osteoporose">Osteoporose</button> <button class="cat-btn px-3 py-1 rounded-full text-xs border" data-cat="dislipidemia">Dislipidemia</button> <button class="cat-btn px-3 py-1 rounded-full text-xs border" data-cat="parkinson">Parkinson</button> <button class="cat-btn px-3 py-1 rounded-full text-xs border" data-cat="glaucoma">Glaucoma</button> <button class="cat-btn px-3 py-1 rounded-full text-xs border" data-cat="rinite">Rinite</button> <button class="cat-btn px-3 py-1 rounded-full text-xs border" data-cat="dapa">DM + DCV</button> <button class="cat-btn px-3 py-1 rounded-full text-xs border" data-cat="dignidade">Dignidade Menstrual</button> <button class="cat-btn px-3 py-1 rounded-full text-xs border" data-cat="incontinencia">Incontinência</button>
+    </div>
+    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2 mb-6 no-print">
+     <div class="flex items-center gap-2">
+      <div class="w-4 h-4 rounded border border-black" style="background-color: #fee2e2;"></div><span class="text-xs">Hipertensão</span>
+     </div>
+     <div class="flex items-center gap-2">
+      <div class="w-4 h-4 rounded border border-black" style="background-color: #fef3c7;"></div><span class="text-xs">Asma</span>
+     </div>
+     <div class="flex items-center gap-2">
+      <div class="w-4 h-4 rounded border border-black" style="background-color: #dbeafe;"></div><span class="text-xs">Rinite</span>
+     </div>
+     <div class="flex items-center gap-2">
+      <div class="w-4 h-4 rounded border border-black" style="background-color: #dcfce7;"></div><span class="text-xs">Diabetes</span>
+     </div>
+     <div class="flex items-center gap-2">
+      <div class="w-4 h-4 rounded border border-black" style="background-color: #f3e8ff;"></div><span class="text-xs">Anticoncepção</span>
+     </div>
+     <div class="flex items-center gap-2">
+      <div class="w-4 h-4 rounded border border-black" style="background-color: #e0e7ff;"></div><span class="text-xs">Osteoporose</span>
+     </div>
+     <div class="flex items-center gap-2">
+      <div class="w-4 h-4 rounded border border-black" style="background-color: #ede9fe;"></div><span class="text-xs">Dislipidemia</span>
+     </div>
+     <div class="flex items-center gap-2">
+      <div class="w-4 h-4 rounded border border-black" style="background-color: #fce7f3;"></div><span class="text-xs">Parkinson</span>
+     </div>
+     <div class="flex items-center gap-2">
+      <div class="w-4 h-4 rounded border border-black" style="background-color: #cffafe;"></div><span class="text-xs">Glaucoma</span>
+     </div>
+     <div class="flex items-center gap-2">
+      <div class="w-4 h-4 rounded border border-black" style="background-color: #fef2f2;"></div><span class="text-xs">DM + DCV</span>
+     </div>
+     <div class="flex items-center gap-2">
+      <div class="w-4 h-4 rounded border border-black" style="background-color: #f0fdf4;"></div><span class="text-xs">Dignidade Menstrual</span>
+     </div>
+     <div class="flex items-center gap-2">
+      <div class="w-4 h-4 rounded border border-black" style="background-color: #f5f3ff;"></div><span class="text-xs">Incontinência</span>
+     </div>
+    </div>
+    <div class="overflow-x-auto rounded-lg border">
+     <table id="elenco-table">
+      <thead>
+       <tr>
+        <th>Indicação</th>
+        <th>Princípio Ativo/Insumo</th>
+        <th>Apresentação</th>
+       </tr>
+      </thead>
+      <tbody id="elenco-body"></tbody>
+     </table>
+    </div>
+   </section><!-- INTERCAMBIALIDADE TAB -->
+   <section id="tab-intercambialidade" class="hidden">
+    <h2 data-template-id="intercambialidade-title" class="canva-text heading-font text-2xl font-bold mb-4" style="color: rgb(6, 78, 59); font-weight: 700; font-style: normal; font-size: 23px;">Intercambialidade de Medicamentos</h2>
+    <div class="space-y-6">
+     <div class="bg-blue-50 border border-blue-200 rounded-lg p-4">
+      <h3 class="font-semibold text-blue-900 mb-2">RDC 16/2007</h3>
+      <p class="text-sm text-blue-800">Regulamenta a substituição do medicamento de <strong>referência</strong> pelo seu <strong>genérico</strong>. O farmacêutico pode trocar o medicamento prescrito por sua versão genérica equivalente.</p>
+     </div>
+     <div class="bg-green-50 border border-green-200 rounded-lg p-4">
+      <h3 class="font-semibold text-green-900 mb-2">RDC 58/2014</h3>
+      <p class="text-sm text-green-800">Estabelece as regras para a <strong>intercambialidade</strong> entre o medicamento de <strong>referência</strong> e os <strong>similares</strong>. Medicamentos similares com biodisponibilidade comprovada podem ser intercambiáveis.</p>
+     </div>
+     <div class="bg-purple-50 border border-purple-200 rounded-lg p-4">
+      <h3 class="font-semibold text-purple-900 mb-2">PARECER CREMEC Nº 37/2020</h3>
+      <p class="text-sm text-purple-800 mb-2"><strong>Data:</strong> 13/10/2020 | <strong>Protocolo:</strong> CREMEC Nº 8544/2020</p>
+      <p class="text-sm text-purple-800"><strong>Assunto:</strong> Prescrição com restrição para liberação de medicamento genérico</p>
+      <p class="text-sm text-purple-800 mt-2">O médico pode optar por restringir a troca do medicamento prescrito (marcando "Não Substituir"). Porém, isso pode afetar a dispensação devido à indisponibilidade nas farmácias credenciadas, seja por:</p>
+      <ul class="text-sm text-purple-800 list-disc list-inside mt-2 space-y-1">
+       <li>Estoque indisponível</li>
+       <li>Questões orçamentárias (valor pago pelo MS pode ser inferior ao de aquisição)</li>
+       <li>Variação de valores por estado</li>
+      </ul>
+      <p class="text-sm text-purple-800 mt-2">Para evitar prejuízos, farmácias credenciadas podem optar por não dispensar determinadas marcas em alguns períodos.</p>
+     </div>
+     <div class="bg-amber-50 border border-amber-200 rounded-lg p-4">
+      <h3 class="font-semibold text-amber-900 mb-2 flex items-center gap-2"><i data-lucide="alert-circle" style="width: 20px; height: 20px;"></i> <span>Alerta Importante</span></h3>
+      <p class="text-sm text-amber-800">Ao restringir a troca do medicamento, o prescritor deve estar ciente de que:</p>
+      <ul class="text-sm text-amber-800 list-disc list-inside mt-2 space-y-1">
+       <li>O medicamento específico pode não estar disponível na farmácia credenciada no momento da dispensação</li>
+       <li>O paciente pode sofrer atrasos ou não conseguir retirar o medicamento</li>
+       <li>A restrição é legítima, mas pode impactar o acesso do paciente</li>
+       <li>Recomenda-se orientar o paciente sobre possibilidades de intercambialidade</li>
+      </ul>
+     </div>
+    </div>
+   </section><!-- COMBINACOES TAB -->
+   <section id="tab-combinacoes" class="hidden">
+    <h2 data-template-id="combinacoes-title" class="canva-text heading-font text-2xl font-bold mb-4" style="color: rgb(6, 78, 59); font-weight: 700; font-style: normal; font-size: 23px;">Combinações Restritivas</h2>
+    <div class="overflow-x-auto rounded-lg border">
+     <table>
+      <thead>
+       <tr>
+        <th>Combinação</th>
+        <th>Motivo da Restrição</th>
+       </tr>
+      </thead>
+      <tbody id="combinacoes-body"></tbody>
+     </table>
+    </div>
+   </section><!-- CONSULTA TAB -->
+   <section id="tab-consulta" class="hidden">
+    <h2 data-template-id="consulta-title" class="canva-text heading-font text-2xl font-bold mb-4" style="color: rgb(6, 78, 59); font-weight: 700; font-style: normal; font-size: 23px;">Consulta Rápida do Prescritor</h2>
+    <div class="flex flex-wrap gap-2 mb-4 no-print"><button class="consulta-cat-btn cat-active px-3 py-1 rounded-full text-xs border" data-cat="all">Todos</button> <button class="consulta-cat-btn px-3 py-1 rounded-full text-xs border" data-cat="asma">Asma</button> <button class="consulta-cat-btn px-3 py-1 rounded-full text-xs border" data-cat="diabetes">Diabetes</button> <button class="consulta-cat-btn px-3 py-1 rounded-full text-xs border" data-cat="hipertensao">Hipertensão</button> <button class="consulta-cat-btn px-3 py-1 rounded-full text-xs border" data-cat="anticoncepcao">Anticoncepção</button> <button class="consulta-cat-btn px-3 py-1 rounded-full text-xs border" data-cat="osteoporose">Osteoporose</button> <button class="consulta-cat-btn px-3 py-1 rounded-full text-xs border" data-cat="dislipidemia">Dislipidemia</button> <button class="consulta-cat-btn px-3 py-1 rounded-full text-xs border" data-cat="parkinson">Parkinson</button> <button class="consulta-cat-btn px-3 py-1 rounded-full text-xs border" data-cat="glaucoma">Glaucoma</button> <button class="consulta-cat-btn px-3 py-1 rounded-full text-xs border" data-cat="rinite">Rinite</button> <button class="consulta-cat-btn px-3 py-1 rounded-full text-xs border" data-cat="dapa">DM + DCV</button> <button class="consulta-cat-btn px-3 py-1 rounded-full text-xs border" data-cat="dignidade">Dignidade Menstrual</button> <button class="consulta-cat-btn px-3 py-1 rounded-full text-xs border" data-cat="incontinencia">Incontinência</button>
+    </div>
+    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2 mb-6 no-print">
+     <div class="flex items-center gap-2">
+      <div class="w-4 h-4 rounded border border-black" style="background-color: #fee2e2;"></div><span class="text-xs">Hipertensão</span>
+     </div>
+     <div class="flex items-center gap-2">
+      <div class="w-4 h-4 rounded border border-black" style="background-color: #fef3c7;"></div><span class="text-xs">Asma</span>
+     </div>
+     <div class="flex items-center gap-2">
+      <div class="w-4 h-4 rounded border border-black" style="background-color: #dbeafe;"></div><span class="text-xs">Rinite</span>
+     </div>
+     <div class="flex items-center gap-2">
+      <div class="w-4 h-4 rounded border border-black" style="background-color: #dcfce7;"></div><span class="text-xs">Diabetes</span>
+     </div>
+     <div class="flex items-center gap-2">
+      <div class="w-4 h-4 rounded border border-black" style="background-color: #f3e8ff;"></div><span class="text-xs">Anticoncepção</span>
+     </div>
+     <div class="flex items-center gap-2">
+      <div class="w-4 h-4 rounded border border-black" style="background-color: #e0e7ff;"></div><span class="text-xs">Osteoporose</span>
+     </div>
+     <div class="flex items-center gap-2">
+      <div class="w-4 h-4 rounded border border-black" style="background-color: #ede9fe;"></div><span class="text-xs">Dislipidemia</span>
+     </div>
+     <div class="flex items-center gap-2">
+      <div class="w-4 h-4 rounded border border-black" style="background-color: #fce7f3;"></div><span class="text-xs">Parkinson</span>
+     </div>
+     <div class="flex items-center gap-2">
+      <div class="w-4 h-4 rounded border border-black" style="background-color: #cffafe;"></div><span class="text-xs">Glaucoma</span>
+     </div>
+     <div class="flex items-center gap-2">
+      <div class="w-4 h-4 rounded border border-black" style="background-color: #fef2f2;"></div><span class="text-xs">DM + DCV</span>
+     </div>
+     <div class="flex items-center gap-2">
+      <div class="w-4 h-4 rounded border border-black" style="background-color: #f0fdf4;"></div><span class="text-xs">Dignidade Menstrual</span>
+     </div>
+     <div class="flex items-center gap-2">
+      <div class="w-4 h-4 rounded border border-black" style="background-color: #f5f3ff;"></div><span class="text-xs">Incontinência</span>
+     </div>
+    </div>
+    <div class="overflow-x-auto rounded-lg border">
+     <table id="consulta-table">
+      <thead>
+       <tr>
+        <th>Princípio Ativo/Insumo</th>
+        <th>Idade Mín.</th>
+        <th>Idade Máx.</th>
+        <th>Qtd. Máx./Disp.</th>
+        <th>Intervalo Retirada</th>
+       </tr>
+      </thead>
+      <tbody id="consulta-body"></tbody>
+     </table>
+    </div>
+   </section><!-- RECUSA TAB -->
+   <section id="tab-recusa" class="hidden">
+    <h2 data-template-id="recusa-title" class="canva-text heading-font text-2xl font-bold mb-4" style="color: rgb(6, 78, 59); font-weight: 700; font-style: normal; font-size: 23px;">Principais Motivos de Recusa na Dispensação</h2>
+    <div class="overflow-x-auto rounded-lg border">
+     <table>
+      <thead>
+       <tr>
+        <th>Motivo</th>
+        <th>Como Evitar</th>
+       </tr>
+      </thead>
+      <tbody>
+       <tr>
+        <td>Receita vencida</td>
+        <td>Contraceptivos: 365 dias | Demais medicamentos: 180 dias</td>
+       </tr>
+       <tr>
+        <td>Dados incompletos do paciente</td>
+        <td>Nome completo legível</td>
+       </tr>
+       <tr>
+        <td>Posologia incompatível</td>
+        <td>Informar dose, frequência e duração do tratamento</td>
+       </tr>
+       <tr>
+        <td>Quantidade acima do permitido</td>
+        <td>Conferir limites do programa por medicamento</td>
+       </tr>
+       <tr>
+        <td>Apresentação não contemplada</td>
+        <td>Verificar lista oficial antes de prescrever</td>
+       </tr>
+       <tr>
+        <td>Falta de assinatura ou carimbo</td>
+        <td>Conferir receita antes de entregar ao paciente</td>
+       </tr>
+       <tr>
+        <td>Retirada antes do prazo</td>
+        <td>Medicamentos: 30 dias | Contraceptivos: 28 dias | Fraldas: 10 dias</td>
+       </tr>
+      </tbody>
+     </table>
+    </div>
+   </section><!-- REFERENCIAS TAB -->
+   <section id="tab-referencias" class="hidden">
+    <h2 data-template-id="referencias-title" class="canva-text heading-font text-2xl font-bold mb-6" style="color: rgb(6, 78, 59); font-weight: 700; font-style: normal; font-size: 23px;">Referências</h2>
+    <div class="space-y-4 text-sm">
+     <div class="bg-gray-50 border border-gray-200 rounded-lg p-4">
+      <h3 class="font-semibold text-gray-900 mb-3">Legislação Federal</h3>
+      <ul class="space-y-3 text-gray-800">
+       <li><strong>Lei nº 10.858, de 13 de abril de 2004</strong>. Autoriza a Fundação Oswaldo Cruz - Fiocruz a disponibilizar medicamentos, mediante ressarcimento. Disponível em: <a href="https://www.gov.br/saude/pt-br/composicao/sectics/farmacia-popular/legislacao/lei-no-10-858-de-13-de-abril-de-2004" target="_blank" rel="noopener noreferrer" class="text-teal-600 hover:underline">https://www.gov.br/saude/pt-br/composicao/sectics/farmacia-popular/legislacao/lei-no-10-858-de-13-de-abril-de-2004</a>. Acesso em: 12 set. 2024.</li>
+       <li><strong>Decreto nº 5.090, de 20 de maio de 2004</strong>. Regulamenta a Lei nº 10.858 e institui o Programa Farmácia Popular do Brasil. Disponível em: <a href="https://www.gov.br/saude/pt-br/composicao/sectics/farmacia-popular/legislacao/decreto-no-5-090-de-20-de-maio-de-2004" target="_blank" rel="noopener noreferrer" class="text-teal-600 hover:underline">https://www.gov.br/saude/pt-br/composicao/sectics/farmacia-popular/legislacao/decreto-no-5-090-de-20-de-maio-de-2004</a>. Acesso em: 12 set. 2024.</li>
+       <li><strong>Portaria de Consolidação nº 5, de 28 de setembro de 2017</strong>. Consolidação das normas sobre as ações e os serviços de saúde do SUS. Disponível em: <a href="https://www.gov.br/saude/pt-br/composicao/sectics/farmacia-popular/legislacao/portaria-de-consolidacao-no-5-de-28-de-setembro-de-2017.pdf/view" target="_blank" rel="noopener noreferrer" class="text-teal-600 hover:underline">https://www.gov.br/saude/pt-br/composicao/sectics/farmacia-popular/legislacao/portaria-de-consolidacao-no-5-de-28-de-setembro-de-2017.pdf/view</a>. Acesso em: 12 set. 2024.</li>
+      </ul>
+     </div>
+     <div class="bg-gray-50 border border-gray-200 rounded-lg p-4">
+      <h3 class="font-semibold text-gray-900 mb-3">Portarias Relevantes (2018–2025)</h3>
+      <ul class="space-y-3 text-gray-800">
+       <li><strong>Portaria GM/MS nº 739, de 27 de março de 2018</strong>. Atualiza os valores de referência do elenco de medicamentos. Disponível em: <a href="https://www.gov.br/saude/pt-br/composicao/sectics/farmacia-popular/legislacao/portaria-gm-ms-no-739-de-27-de-marco-de-2018-vigente" target="_blank" rel="noopener noreferrer" class="text-teal-600 hover:underline">https://www.gov.br/saude/pt-br/composicao/sectics/farmacia-popular/legislacao/portaria-gm-ms-no-739-de-27-de-marco-de-2018-vigente</a>. Acesso em: 12 set. 2024.</li>
+       <li><strong>Portaria GM/MS nº 2.898, de 26 de outubro de 2021</strong>. Atualiza as regras do Programa Farmácia Popular do Brasil. Disponível em: <a href="https://www.gov.br/saude/pt-br/composicao/sectics/farmacia-popular/legislacao/portaria-gm-ms-no-2-898-de-26-de-outubro-de-2021-vigente" target="_blank" rel="noopener noreferrer" class="text-teal-600 hover:underline">https://www.gov.br/saude/pt-br/composicao/sectics/farmacia-popular/legislacao/portaria-gm-ms-no-2-898-de-26-de-outubro-de-2021-vigente</a>. Acesso em: 12 set. 2024.</li>
+       <li><strong>Portaria GM/MS nº 675, de 7 de junho de 2023</strong>. Amplia a gratuidade para contraceptivos, osteoporose e medicamentos para beneficiários do Bolsa Família. Disponível em: <a href="https://www.gov.br/saude/pt-br/composicao/sectics/farmacia-popular/legislacao/portaria-gm-ms-no-675-de-07-de-junho-de-2023-vigente" target="_blank" rel="noopener noreferrer" class="text-teal-600 hover:underline">https://www.gov.br/saude/pt-br/composicao/sectics/farmacia-popular/legislacao/portaria-gm-ms-no-675-de-07-de-junho-de-2023-vigente</a>. Acesso em: 12 set. 2024.</li>
+       <li><strong>Portaria GM/MS nº 676, de 7 de junho de 2023</strong>. Institui o Comitê de Acompanhamento do Programa Farmácia Popular do Brasil. Disponível em: <a href="https://www.gov.br/saude/pt-br/composicao/sectics/farmacia-popular/legislacao/portaria-gm-ms-no-676-de-07-de-junho-de-2023-vigente" target="_blank" rel="noopener noreferrer" class="text-teal-600 hover:underline">https://www.gov.br/saude/pt-br/composicao/sectics/farmacia-popular/legislacao/portaria-gm-ms-no-676-de-07-de-junho-de-2023-vigente</a>. Acesso em: 12 set. 2024.</li>
+       <li><strong>Portaria GM/MS nº 3.677, de 29 de setembro de 2022</strong>. Amplia o elenco para hipertensão e inclui medicamentos para diabetes mellitus associada à doença cardiovascular. Disponível em: <a href="https://www.gov.br/saude/pt-br/composicao/sectics/farmacia-popular/legislacao/portaria-gm-ms-no-3-677-de-29-de-setembro-de-2022-vigente" target="_blank" rel="noopener noreferrer" class="text-teal-600 hover:underline">https://www.gov.br/saude/pt-br/composicao/sectics/farmacia-popular/legislacao/portaria-gm-ms-no-3-677-de-29-de-setembro-de-2022-vigente</a>. Acesso em: 12 set. 2024.</li>
+       <li><strong>Portaria GM/MS nº 3.073, de 15 de janeiro de 2024</strong>. Inclui absorventes higiênicos no elenco para Dignidade Menstrual. Disponível em: <a href="https://www.gov.br/saude/pt-br/composicao/sectics/farmacia-popular/legislacao/portaria-gm-ms-no-3-073-de-15-de-janeiro-de-2024-vigente" target="_blank" rel="noopener noreferrer" class="text-teal-600 hover:underline">https://www.gov.br/saude/pt-br/composicao/sectics/farmacia-popular/legislacao/portaria-gm-ms-no-3-073-de-15-de-janeiro-de-2024-vigente</a>. Acesso em: 12 set. 2024.</li>
+       <li><strong>Portaria GM/MS nº 4.811, de 4 de julho de 2024</strong>. Estabelece a gratuidade para dislipidemia, rinite, Parkinson e glaucoma. Disponível em: <a href="https://www.gov.br/saude/pt-br/composicao/sectics/farmacia-popular/legislacao/portaria-gm-ms-no-4-811-de-4-de-julho-de-2024" target="_blank" rel="noopener noreferrer" class="text-teal-600 hover:underline">https://www.gov.br/saude/pt-br/composicao/sectics/farmacia-popular/legislacao/portaria-gm-ms-no-4-811-de-4-de-julho-de-2024</a>. Acesso em: 12 set. 2024.</li>
+       <li><strong>Portaria GM/MS nº 6.613, de 13 de fevereiro de 2025</strong>. Estabelece a gratuidade para incontinência urinária e diabetes associada à doença cardiovascular. Disponível em: <a href="https://www.gov.br/saude/pt-br/composicao/sectics/farmacia-popular/legislacao/portaria-gm-ms-no-6-613-de-13-de-fevereiro-de-2025" target="_blank" rel="noopener noreferrer" class="text-teal-600 hover:underline">https://www.gov.br/saude/pt-br/composicao/sectics/farmacia-popular/legislacao/portaria-gm-ms-no-6-613-de-13-de-fevereiro-de-2025</a>. Acesso em: 12 set. 2024.</li>
+       <li><strong>Portaria GM/MS nº 8.407, de 6 de novembro de 2025</strong>. Altera valores de referência da dapagliflozina e fralda geriátrica. Disponível em: <a href="https://www.gov.br/saude/pt-br/composicao/sectics/farmacia-popular/legislacao/portaria-gm-ms-no-8-407-de-6-de-novembro-de-2025" target="_blank" rel="noopener noreferrer" class="text-teal-600 hover:underline">https://www.gov.br/saude/pt-br/composicao/sectics/farmacia-popular/legislacao/portaria-gm-ms-no-8-407-de-6-de-novembro-de-2025</a>. Acesso em: 12 set. 2024.</li>
+       <li><strong>Portaria GM/MS nº 9.210, de 9 de dezembro de 2025</strong>. Altera a Portaria GM/MS nº 8.407. Disponível em: <a href="https://www.gov.br/saude/pt-br/composicao/sectics/farmacia-popular/legislacao/portaria-gm-ms-no-9-210-de-9-de-dezembro-de-2025" target="_blank" rel="noopener noreferrer" class="text-teal-600 hover:underline">https://www.gov.br/saude/pt-br/composicao/sectics/farmacia-popular/legislacao/portaria-gm-ms-no-9-210-de-9-de-dezembro-de-2025</a>. Acesso em: 12 set. 2024.</li>
+      </ul>
+     </div>
+     <div class="bg-gray-50 border border-gray-200 rounded-lg p-4">
+      <h3 class="font-semibold text-gray-900 mb-3">Referências Bibliográficas Adicionais</h3>
+      <ul class="space-y-3 text-gray-800">
+       <li>Elmasri, R.; Navathe, S. B. <em>Sistemas de banco de dados</em>. 7. ed. São Paulo: Pearson, 2018. ISBN 9788543025001. Disponível na Biblioteca Digital da UFMS.</li>
+       <li>Filatro, A. <em>Design thinking na educação presencial, a distância e corporativa</em>. 1. ed. São Paulo: Saraiva, 2017. ISBN 9788547215804. Disponível na Biblioteca Digital da UFMS.</li>
+       <li>Flatschart, F. <em>HTML 5: embarque imediato</em>. Rio de Janeiro: Brasport, 2011.</li>
+       <li>Marinho, A. L.; Cruz, J. L. <em>Desenvolvimento de aplicações para internet</em>. São Paulo: Pearson Education do Brasil, 2017.</li>
+       <li>Miletto, E. M.; Bertagnolli, S. C. <em>Desenvolvimento de software II: introdução ao desenvolvimento web com HTML, CSS, JavaScript e PHP</em>. Porto Alegre: Bookman Editora, 2014.</li>
+      </ul>
+     </div>
+    </div>
+   </section>
+  </main>
+  <footer data-template-id="footer-section" class="canva-footer no-print text-center py-4 mt-8 border-t" style="background: rgb(240, 253, 250);">
+   <p data-template-id="footer-text" class="canva-text text-xs" style="color: rgb(107, 114, 128); font-weight: 400; font-style: normal; font-size: 15px;">Prof. Me. Danielle Badaró Gorone. Athena Digital - Todos os Direitos Reservados</p>
+  </footer>
+  <script src="/_sdk/editing_sdk.js"></script>
+  <script>
+const meds = [
+    {cat:"anticoncepcao",nome:"Acetato de medroxiprogesterona 150 mg/mL",apres:"Suspensão injetável",idade_min:"10 anos",idade_max:"60 anos"},
+    {cat:"dignidade",nome:"Absorvente higiênico",apres:"Pacote",idade_min:"10 anos",idade_max:"49 anos"},
+    {cat:"osteoporose",nome:"Alendronato de sódio 70 mg",apres:"Comprimido",idade_min:"40 anos",idade_max:"-"},
+    {cat:"hipertensao",nome:"Anlodipino 5 mg",apres:"Comprimido",idade_min:"20 anos",idade_max:"-"},
+    {cat:"hipertensao",nome:"Atenolol 25 mg",apres:"Comprimido",idade_min:"20 anos",idade_max:"-"},
+    {cat:"parkinson",nome:"Benserazida 25 mg + Levodopa 100 mg",apres:"Comprimido",idade_min:"50 anos",idade_max:"-"},
+    {cat:"asma",nome:"Brometo de ipratrópio 0,02 mg/dose",apres:"Solução inalatória",idade_min:"-",idade_max:"-"},
+    {cat:"asma",nome:"Brometo de ipratrópio 0,25 mg/mL",apres:"Solução para nebulização",idade_min:"-",idade_max:"-"},
+    {cat:"rinite",nome:"Budesonida 32 mcg/dose",apres:"Spray nasal",idade_min:"-",idade_max:"-"},
+    {cat:"rinite",nome:"Budesonida 50 mcg/dose",apres:"Spray nasal",idade_min:"-",idade_max:"-"},
+    {cat:"hipertensao",nome:"Captopril 25 mg",apres:"Comprimido",idade_min:"20 anos",idade_max:"-"},
+    {cat:"parkinson",nome:"Carbidopa 25 mg + Levodopa 250 mg",apres:"Comprimido",idade_min:"50 anos",idade_max:"-"},
+    {cat:"dapa",nome:"Dapagliflozina 10 mg",apres:"Comprimido",idade_min:"65 anos",idade_max:"-"},
+    {cat:"asma",nome:"Dipropionato de beclometasona 50 mcg/dose",apres:"Aerossol",idade_min:"-",idade_max:"-"},
+    {cat:"asma",nome:"Dipropionato de beclometasona 200 mcg",apres:"Cápsula inalatória",idade_min:"-",idade_max:"-"},
+    {cat:"asma",nome:"Dipropionato de beclometasona 250 mcg/dose",apres:"Aerossol",idade_min:"-",idade_max:"-"},
+    {cat:"rinite",nome:"Dipropionato de beclometasona 50 mcg/dose",apres:"Spray nasal",idade_min:"-",idade_max:"-"},
+    {cat:"hipertensao",nome:"Enalapril 10 mg",apres:"Comprimido",idade_min:"20 anos",idade_max:"-"},
+    {cat:"hipertensao",nome:"Espironolactona 25 mg",apres:"Comprimido",idade_min:"-",idade_max:"-"},
+    {cat:"anticoncepcao",nome:"Etinilestradiol 0,03 mg + Levonorgestrel 0,15 mg",apres:"Comprimido",idade_min:"10 anos",idade_max:"60 anos"},
+    {cat:"incontinencia",nome:"Fralda geriátrica",apres:"Pacote",idade_min:"60 anos",idade_max:"-"},
+    {cat:"hipertensao",nome:"Furosemida 40 mg",apres:"Comprimido",idade_min:"-",idade_max:"-"},
+    {cat:"diabetes",nome:"Glibenclamida 5 mg",apres:"Comprimido",idade_min:"-",idade_max:"-"},
+    {cat:"hipertensao",nome:"Hidroclorotiazida 25 mg",apres:"Comprimido",idade_min:"20 anos",idade_max:"-"},
+    {cat:"diabetes",nome:"Insulina humana NPH 100 UI/mL",apres:"Frasco-ampola",idade_min:"-",idade_max:"-"},
+    {cat:"diabetes",nome:"Insulina humana regular 100 UI/mL",apres:"Frasco-ampola",idade_min:"-",idade_max:"-"},
+    {cat:"hipertensao",nome:"Losartana 50 mg",apres:"Comprimido",idade_min:"20 anos",idade_max:"-"},
+    {cat:"glaucoma",nome:"Maleato de timolol 2,5 mg/mL",apres:"Solução oftálmica",idade_min:"-",idade_max:"-"},
+    {cat:"glaucoma",nome:"Maleato de timolol 5 mg/mL",apres:"Solução oftálmica",idade_min:"-",idade_max:"-"},
+    {cat:"diabetes",nome:"Metformina 500 mg",apres:"Comprimido",idade_min:"-",idade_max:"-"},
+    {cat:"diabetes",nome:"Metformina 500 mg ação prolongada",apres:"Comprimido",idade_min:"-",idade_max:"-"},
+    {cat:"diabetes",nome:"Metformina 850 mg",apres:"Comprimido",idade_min:"-",idade_max:"-"},
+    {cat:"hipertensao",nome:"Metoprolol 25 mg",apres:"Comprimido",idade_min:"-",idade_max:"-"},
+    {cat:"anticoncepcao",nome:"Noretisterona 0,35 mg",apres:"Comprimido",idade_min:"10 anos",idade_max:"60 anos"},
+    {cat:"hipertensao",nome:"Propranolol 40 mg",apres:"Comprimido",idade_min:"20 anos",idade_max:"-"},
+    {cat:"asma",nome:"Sulfato de salbutamol 100 mcg/dose",apres:"Aerossol",idade_min:"-",idade_max:"-"},
+    {cat:"asma",nome:"Sulfato de salbutamol 5 mg/mL",apres:"Solução para nebulização",idade_min:"-",idade_max:"-"},
+    {cat:"dislipidemia",nome:"Sinvastatina 10 mg",apres:"Comprimido",idade_min:"35 anos",idade_max:"-"},
+    {cat:"dislipidemia",nome:"Sinvastatina 20 mg",apres:"Comprimido",idade_min:"35 anos",idade_max:"-"},
+    {cat:"dislipidemia",nome:"Sinvastatina 40 mg",apres:"Comprimido",idade_min:"35 anos",idade_max:"-"},
+    {cat:"anticoncepcao",nome:"Valerato de estradiol 5 mg + Enantato de noretisterona 50 mg",apres:"Solução injetável",idade_min:"10 anos",idade_max:"60 anos"},
+];
+
+const catLabels = {asma:"Asma",diabetes:"Diabetes",hipertensao:"Hipertensão",anticoncepcao:"Anticoncepção",osteoporose:"Osteoporose",dislipidemia:"Dislipidemia",parkinson:"Doença de Parkinson",glaucoma:"Glaucoma",rinite:"Rinite",dapa:"DM + Doença Cardiovascular",dignidade:"Dignidade Menstrual",incontinencia:"Incontinência Urinária"};
+
+const catColors = {hipertensao:"#fee2e2",asma:"#fef3c7",rinite:"#dbeafe",diabetes:"#dcfce7",anticoncepcao:"#f3e8ff",osteoporose:"#e0e7ff",dislipidemia:"#ede9fe",parkinson:"#fce7f3",glaucoma:"#cffafe",dapa:"#fef2f2",dignidade:"#f0fdf4",incontinencia:"#f5f3ff"};
+
+function renderElenco(filter){
+    const body=document.getElementById('elenco-body');
+    body.innerHTML='';
+    const filtered=filter==='all'?meds:meds.filter(m=>m.cat===filter);
+    filtered.forEach(m=>{
+        const tr=document.createElement('tr');
+        tr.style.backgroundColor=catColors[m.cat];
+        tr.innerHTML=`<td>${catLabels[m.cat]}</td><td>${m.nome}</td><td>${m.apres}</td>`;
+        body.appendChild(tr);
+    });
+}
+
+// Consulta rápida data with max quantities and intervals
+const consultaData = [
+    {cat:"anticoncepcao", nome:"Acetato de medroxiprogesterona 150 mg/mL", idade_min:"10 anos", idade_max:"60 anos", qtd:"1 ampola", intervalo:"3 meses"},
+    {cat:"dignidade", nome:"Absorvente higiênico", idade_min:"10 anos", idade_max:"49 anos", qtd:"40 unid.", intervalo:"56 dias"},
+    {cat:"osteoporose", nome:"Alendronato de sódio 70 mg", idade_min:"40 anos", idade_max:"-", qtd:"4 comp.", intervalo:"30 dias"},
+    {cat:"hipertensao", nome:"Anlodipino 5 mg", idade_min:"20 anos", idade_max:"-", qtd:"30 comp.", intervalo:"30 dias"},
+    {cat:"hipertensao", nome:"Atenolol 25 mg", idade_min:"20 anos", idade_max:"-", qtd:"60 comp.", intervalo:"30 dias"},
+    {cat:"parkinson", nome:"Benserazida 25 mg + Levodopa 100 mg", idade_min:"50 anos", idade_max:"-", qtd:"90 comp.", intervalo:"30 dias"},
+    {cat:"asma", nome:"Brometo de ipratrópio 0,02 mg/dose", idade_min:"-", idade_max:"-", qtd:"1 frasco", intervalo:"30 dias"},
+    {cat:"asma", nome:"Brometo de ipratrópio 0,25 mg/mL", idade_min:"-", idade_max:"-", qtd:"1 frasco", intervalo:"30 dias"},
+    {cat:"rinite", nome:"Budesonida 32 mcg/dose", idade_min:"-", idade_max:"-", qtd:"1 frasco", intervalo:"30 dias"},
+    {cat:"rinite", nome:"Budesonida 50 mcg/dose", idade_min:"-", idade_max:"-", qtd:"1 frasco", intervalo:"30 dias"},
+    {cat:"hipertensao", nome:"Captopril 25 mg", idade_min:"20 anos", idade_max:"-", qtd:"90 comp.", intervalo:"30 dias"},
+    {cat:"parkinson", nome:"Carbidopa 25 mg + Levodopa 250 mg", idade_min:"50 anos", idade_max:"-", qtd:"90 comp.", intervalo:"30 dias"},
+    {cat:"dapa", nome:"Dapagliflozina 10 mg", idade_min:"65 anos", idade_max:"-", qtd:"30 comp.", intervalo:"30 dias"},
+    {cat:"asma", nome:"Dipropionato de beclometasona 50 mcg/dose", idade_min:"-", idade_max:"-", qtd:"1 frasco", intervalo:"30 dias"},
+    {cat:"asma", nome:"Dipropionato de beclometasona 200 mcg", idade_min:"-", idade_max:"-", qtd:"30 cáps.", intervalo:"30 dias"},
+    {cat:"asma", nome:"Dipropionato de beclometasona 250 mcg/dose", idade_min:"-", idade_max:"-", qtd:"1 frasco", intervalo:"30 dias"},
+    {cat:"rinite", nome:"Dipropionato de beclometasona 50 mcg/dose", idade_min:"-", idade_max:"-", qtd:"1 frasco", intervalo:"30 dias"},
+    {cat:"hipertensao", nome:"Enalapril 10 mg", idade_min:"20 anos", idade_max:"-", qtd:"60 comp.", intervalo:"30 dias"},
+    {cat:"hipertensao", nome:"Espironolactona 25 mg", idade_min:"-", idade_max:"-", qtd:"30 comp.", intervalo:"30 dias"},
+    {cat:"anticoncepcao", nome:"Etinilestradiol 0,03 mg + Levonorgestrel 0,15 mg", idade_min:"10 anos", idade_max:"60 anos", qtd:"21 comp.", intervalo:"28 dias"},
+    {cat:"incontinencia", nome:"Fralda geriátrica", idade_min:"60 anos", idade_max:"-", qtd:"40 unid.", intervalo:"10 dias"},
+    {cat:"hipertensao", nome:"Furosemida 40 mg", idade_min:"-", idade_max:"-", qtd:"30 comp.", intervalo:"30 dias"},
+    {cat:"diabetes", nome:"Glibenclamida 5 mg", idade_min:"-", idade_max:"-", qtd:"60 comp.", intervalo:"30 dias"},
+    {cat:"hipertensao", nome:"Hidroclorotiazida 25 mg", idade_min:"20 anos", idade_max:"-", qtd:"30 comp.", intervalo:"30 dias"},
+    {cat:"diabetes", nome:"Insulina humana NPH 100 UI/mL", idade_min:"-", idade_max:"-", qtd:"10 frascos", intervalo:"30 dias"},
+    {cat:"diabetes", nome:"Insulina humana regular 100 UI/mL", idade_min:"-", idade_max:"-", qtd:"10 frascos", intervalo:"30 dias"},
+    {cat:"hipertensao", nome:"Losartana 50 mg", idade_min:"20 anos", idade_max:"-", qtd:"60 comp.", intervalo:"30 dias"},
+    {cat:"glaucoma", nome:"Maleato de timolol 2,5 mg/mL", idade_min:"-", idade_max:"-", qtd:"1 frasco", intervalo:"30 dias"},
+    {cat:"glaucoma", nome:"Maleato de timolol 5 mg/mL", idade_min:"-", idade_max:"-", qtd:"1 frasco", intervalo:"30 dias"},
+    {cat:"diabetes", nome:"Metformina 500 mg", idade_min:"-", idade_max:"-", qtd:"90 comp.", intervalo:"30 dias"},
+    {cat:"diabetes", nome:"Metformina 500 mg ação prolongada", idade_min:"-", idade_max:"-", qtd:"90 comp.", intervalo:"30 dias"},
+    {cat:"diabetes", nome:"Metformina 850 mg", idade_min:"-", idade_max:"-", qtd:"90 comp.", intervalo:"30 dias"},
+    {cat:"hipertensao", nome:"Metoprolol 25 mg", idade_min:"-", idade_max:"-", qtd:"60 comp.", intervalo:"30 dias"},
+    {cat:"anticoncepcao", nome:"Noretisterona 0,35 mg", idade_min:"10 anos", idade_max:"60 anos", qtd:"21 comp.", intervalo:"28 dias"},
+    {cat:"hipertensao", nome:"Propranolol 40 mg", idade_min:"20 anos", idade_max:"-", qtd:"90 comp.", intervalo:"30 dias"},
+    {cat:"asma", nome:"Sulfato de salbutamol 100 mcg/dose", idade_min:"-", idade_max:"-", qtd:"1 frasco", intervalo:"30 dias"},
+    {cat:"asma", nome:"Sulfato de salbutamol 5 mg/mL", idade_min:"-", idade_max:"-", qtd:"1 frasco", intervalo:"30 dias"},
+    {cat:"anticoncepcao", nome:"Valerato de estradiol 5 mg + Enantato de noretisterona 50 mg", idade_min:"10 anos", idade_max:"60 anos", qtd:"1 ampola", intervalo:"28 dias"},
+];
+
+function renderConsulta(filter){
+    const body=document.getElementById('consulta-body');
+    body.innerHTML='';
+    const filtered=filter==='all'?consultaData:consultaData.filter(c=>c.cat===filter);
+    filtered.forEach(c=>{
+        const tr=document.createElement('tr');
+        tr.style.backgroundColor=catColors[c.cat];
+        tr.innerHTML=`<td>${c.nome}</td><td>${c.idade_min}</td><td>${c.idade_max}</td><td>${c.qtd}</td><td>${c.intervalo}</td>`;
+        body.appendChild(tr);
+    });
+}
+
+// Add missing Dislipidemia entries to consultaData
+consultaData.push(
+    {cat:"dislipidemia", nome:"Sinvastatina 10 mg", idade_min:"35 anos", idade_max:"-", qtd:"30 comp.", intervalo:"30 dias"},
+    {cat:"dislipidemia", nome:"Sinvastatina 20 mg", idade_min:"35 anos", idade_max:"-", qtd:"30 comp.", intervalo:"30 dias"},
+    {cat:"dislipidemia", nome:"Sinvastatina 40 mg", idade_min:"35 anos", idade_max:"-", qtd:"30 comp.", intervalo:"30 dias"}
+);
+
+// Idades mínimas data
+const idades=[
+    {med:"Dapagliflozina 10 mg",idade:"65 anos",obs:"Indicada para DM2 com risco cardiovascular"},
+    {med:"Fralda geriátrica",idade:"60 anos",obs:"Requer laudo médico comprovando incontinência"},
+    {med:"Absorvente higiênico",idade:"10-49 anos",obs:"Programa Dignidade Menstrual, sem receita"},
+    {med:"Insulina NPH/Regular",idade:"Qualquer idade",obs:"Para diabetes tipo 1 e 2"},
+    {med:"Antidiabéticos orais",idade:"Qualquer idade",obs:"Metformina, Glibenclamida – DM2"},
+    {med:"Enalapril 10 mg",idade:"20 anos",obs:"ACE-inibidor para hipertensão"},
+    {med:"Anti-hipertensivos",idade:"Qualquer idade",obs:"Losartana, Captopril, Atenolol, etc."},
+];
+
+function renderIdades(){
+    const body=document.getElementById('idades-body');
+    idades.forEach(i=>{
+        const tr=document.createElement('tr');
+        tr.innerHTML=`<td>${i.med}</td><td>${i.idade}</td><td>${i.obs}</td>`;
+        body.appendChild(tr);
+    });
+}
+
+// Combinações restritivas data
+const combinacoes=[
+    {combi:"Absorvente higiênico + Fralda geriátrica",motivo:"Não é permitida a dispensação simultânea"},
+    {combi:"Atenolol 25 mg + Captopril 25 mg",motivo:"Beta-bloqueador + ACE-I; risco de hipotensão excessiva e bradicardia"},
+    {combi:"Atenolol 25 mg + Losartana 50 mg",motivo:"Beta-bloqueador + ARAII; risco de hipotensão excessiva e bradicardia"},
+    {combi:"Beclometasona ou Budesonida tópica + sistêmica",motivo:"Overdose de corticosteroides"},
+    {combi:"Captopril 25 mg + Losartana 50 mg",motivo:"Ambos são anti-hipertensivos (ACE-I + ARAII); risco de hipotensão grave, hipercalemia e insuficiência renal"},
+    {combi:"Contraceptivos orais + Carbidopa",motivo:"Antagonismo de efeitos terapêuticos"},
+    {combi:"Enalapril 10 mg + Losartana 50 mg",motivo:"Ambos são anti-hipertensivos (ACE-I + ARAII); risco de hipotensão grave, hipercalemia e insuficiência renal"},
+    {combi:"Insulina + Sulfonilurea (Glibenclamida)",motivo:"Risco significativo de hipoglicemia severa"},
+    {combi:"Metoprolol + Captopril 25 mg",motivo:"Beta-bloqueador + ACE-I; risco de hipotensão excessiva e bradicardia"},
+    {combi:"Metoprolol + Enalapril 10 mg",motivo:"Beta-bloqueador + ACE-I; risco de hipotensão excessiva e bradicardia"},
+    {combi:"Metoprolol + Losartana 50 mg",motivo:"Beta-bloqueador + ARAII; risco de hipotensão excessiva e bradicardia"},
+    {combi:"Propranolol 40 mg + Captopril 25 mg",motivo:"Beta-bloqueador + ACE-I; risco de hipotensão excessiva e bradicardia"},
+    {combi:"Propranolol 40 mg + Enalapril 10 mg",motivo:"Beta-bloqueador + ACE-I; risco de hipotensão excessiva e bradicardia"},
+    {combi:"Propranolol 40 mg + Losartana 50 mg",motivo:"Beta-bloqueador + ARAII; risco de hipotensão excessiva e bradicardia"},
+];
+
+function renderCombinacoes(){
+    const body=document.getElementById('combinacoes-body');
+    combinacoes.forEach(c=>{
+        const tr=document.createElement('tr');
+        tr.innerHTML=`<td>${c.combi}</td><td>${c.motivo}</td>`;
+        body.appendChild(tr);
+    });
+}
+
+
+// Tabs
+document.querySelectorAll('.tab-btn').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+        document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('tab-active'));
+        btn.classList.add('tab-active');
+        document.querySelectorAll('main > section').forEach(s=>s.classList.add('hidden'));
+        document.getElementById('tab-'+btn.dataset.tab).classList.remove('hidden');
+    });
+});
+
+// Category filter
+document.querySelectorAll('.cat-btn').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+        document.querySelectorAll('.cat-btn').forEach(b=>b.classList.remove('cat-active'));
+        btn.classList.add('cat-active');
+        renderElenco(btn.dataset.cat);
+    });
+});
+
+// Consulta category filter
+document.querySelectorAll('.consulta-cat-btn').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+        document.querySelectorAll('.consulta-cat-btn').forEach(b=>b.classList.remove('cat-active'));
+        btn.classList.add('cat-active');
+        renderConsulta(btn.dataset.cat);
+    });
+});
+
+renderElenco('all');
+renderConsulta('all');
+renderCombinacoes();
+lucide.createIcons();
+</script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a06d63a5bb286cc5',t:'MTc4MDY0Mzc1OA=='};var a=document.createElement('script');a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script>
+</body></html>
